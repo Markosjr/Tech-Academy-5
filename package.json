@@ -1,0 +1,22 @@
+{
+  "name": "tech-academy-5-root",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Root orchestrator for Tech Academy 5",
+  "scripts": {
+    "prepare": "husky",
+    "backend:dev": "npm run dev --prefix backend",
+    "frontend:dev": "npm run dev --prefix vite-project",
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "test:e2e": "playwright test",
+    "test:e2e:run": "start-server-and-test dev http://localhost:5173 test:e2e"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "@playwright/test": "^1.61.1",
+    "concurrently": "^8.2.2",
+    "husky": "^9.0.11",
+    "start-server-and-test": "^2.0.3"
+  }
+}

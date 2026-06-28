@@ -1,0 +1,16 @@
+version: '3.8'
+
+# Override para desenvolvimento local.
+# Docker Compose carrega este arquivo automaticamente junto com docker-compose.yml.
+# Expoe as portas do banco e da API para permitir rodar testes E2E e o servidor de
+# desenvolvimento fora do container.
+# NAO usar em producao.
+
+services:
+  db:
+    ports:
+      - "3306:3306"
+
+  api:
+    ports:
+      - "3000:3000"
